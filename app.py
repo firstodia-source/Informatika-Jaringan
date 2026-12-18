@@ -6,7 +6,7 @@ import streamlit.components.v1 as components
 # KONFIGURASI HALAMAN
 # -----------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Media Belajar Informatika XI - Jaringan Komputer",
+    page_title="Media Belajar Informatika XI - Komputer & Jaringan Internet",
     page_icon="🌐",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -147,7 +147,7 @@ with st.sidebar:
         "Pilih Menu Pembelajaran:",
         [
             "🏠 Beranda & Peta Konsep",
-            "📖 Materi Pelajaran",
+            "📖 Materi Pelajaran Lengkap",
             "🎬 Simulasi & Animasi",
             "🧮 Kalkulator IP & Subnetting",
             "📝 Kuis Interaktif (10 Soal)",
@@ -157,10 +157,12 @@ with st.sidebar:
     st.markdown(
         """
         <div style="font-size:0.8rem; opacity:0.85; line-height:1.5;">
-        <b>Materi Pokok:</b><br>
+        <b>Cakupan Materi:</b><br>
         • Perangkat Komputer<br>
-        • Jaringan Komputer & Topologi<br>
-        • Internet & Protokol Dasar<br>
+        • Jenis Jaringan (PAN/LAN/MAN/WAN)<br>
+        • Topologi (Star, Bus, Ring, Mesh, Tree, Hybrid)<br>
+        • Internet, Protokol & Keamanan<br>
+        • Model OSI & TCP/IP<br>
         • IPv4 & Subnetting (CIDR)<br>
         </div>
         """,
@@ -176,9 +178,9 @@ if menu == "🏠 Beranda & Peta Konsep":
         <div class="hero-box">
             <h1>Komputer dan Jaringan Internet</h1>
             <p>Selamat datang di media pembelajaran interaktif <b>Informatika Kelas XI</b>.
-            Di sini kamu dapat mempelajari materi inti perangkat komputer, jaringan, dan internet,
-            mengamati animasi pengiriman paket data, berlatih menghitung IP Address/Subnetting,
-            serta menguji pemahamanmu lewat kuis interaktif.</p>
+            Di sini kamu dapat mempelajari materi lengkap mulai dari perangkat komputer, jenis-jenis jaringan,
+            seluruh topologi jaringan, internet & protokol, hingga simulasi animasi pengiriman paket data,
+            kalkulator IP/Subnetting, dan kuis evaluasi.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -193,9 +195,10 @@ if menu == "🏠 Beranda & Peta Konsep":
             <div class="cyber-card">
                 <p>Setelah mempelajari dan mencoba simulasi pada aplikasi ini, peserta didik diharapkan mampu:</p>
                 <ol style="line-height: 1.8;">
-                    <li><b>Mengidentifikasi</b> komponen perangkat komputer (<i>hardware, software, brainware</i>) dan perannya dalam sistem komputer.</li>
-                    <li><b>Menjelaskan</b> konsep jaringan komputer, jenis (LAN/MAN/WAN), perangkat jaringan, dan topologi (<b>Star, Bus, Ring, Mesh</b>).</li>
-                    <li><b>Memahami</b> cara kerja internet, protokol dasar (TCP/IP, HTTP/HTTPS, DNS), serta mekanisme pengiriman paket data.</li>
+                    <li><b>Mengidentifikasi</b> komponen perangkat komputer (<i>hardware, software, brainware</i>) serta fungsinya dalam sistem komputer.</li>
+                    <li><b>Mengklasifikasikan</b> jenis-jenis jaringan komputer (PAN, LAN, CAN, MAN, WAN, VPN) serta perangkat & media transmisinya.</li>
+                    <li><b>Membandingkan</b> karakteristik, kelebihan, kekurangan, dan studi kasus seluruh topologi jaringan (<b>Star, Bus, Ring, Mesh, Tree, Hybrid</b>).</li>
+                    <li><b>Memahami</b> cara kerja internet, model OSI & TCP/IP, protokol dasar, serta etika keamanan digital.</li>
                     <li><b>Menghitung</b> Subnet Mask, Network ID, Broadcast ID, dan rentang IP Host yang valid dari notasi CIDR/Prefix.</li>
                 </ol>
             </div>
@@ -208,10 +211,10 @@ if menu == "🏠 Beranda & Peta Konsep":
         st.markdown(
             """
             <div class="cyber-card">
-                <span class="step-badge">LANGKAH 1</span> <b>Baca Materi Pelajaran</b><br>
-                <small>Pelajari dasar perangkat komputer, jaringan komputer, dan internet.</small><br><br>
+                <span class="step-badge">LANGKAH 1</span> <b>Baca Materi Lengkap</b><br>
+                <small>Pelajari 5 tab materi inti di menu <i>Materi Pelajaran Lengkap</i>.</small><br><br>
                 <span class="step-badge">LANGKAH 2</span> <b>Simulasi & Animasi</b><br>
-                <small>Amati pergerakan paket data & diagram animasi topologi jaringan.</small><br><br>
+                <small>Amati pergerakan paket data & diagram animasi 4 topologi utama.</small><br><br>
                 <span class="step-badge">LANGKAH 3</span> <b>Praktik IP & Subnetting</b><br>
                 <small>Gunakan kalkulator interaktif untuk membedah alamat IPv4 & CIDR.</small><br><br>
                 <span class="step-badge">LANGKAH 4</span> <b>Evaluasi Kuis</b><br>
@@ -225,9 +228,9 @@ if menu == "🏠 Beranda & Peta Konsep":
     c1, c2, c3, c4 = st.columns(4)
     cards = [
         ("💻", "Perangkat Komputer", "Interaksi Hardware (Input, Proses, Output, Storage), Software (OS & Aplikasi), dan Brainware."),
-        ("🕸️", "Jaringan Komputer", "Koneksi antar perangkat untuk berbagi data & sumber daya: LAN, MAN, WAN, serta topologi."),
-        ("🌍", "Internet & Protokol", "Jaringan global berbasis TCP/IP, DNS, HTTP/HTTPS, serta prinsip keamanan digital."),
-        ("🔢", "Pengalamatan IPv4", "32-bit terbagi 4 oktet. CIDR menentukan porsi Network ID dan Host ID untuk efisiensi alamat."),
+        ("🔗", "Jenis Jaringan", "Cakupan PAN, LAN, CAN, MAN, WAN, hingga WLAN/VPN beserta media kabel & nirkabel."),
+        ("🕸️", "Topologi Jaringan", "Struktur koneksi Star, Bus, Ring, Mesh, Tree, dan Hybrid dengan analisis kelebihan & kekurangan."),
+        ("🌍", "Internet & IPv4", "Model OSI/TCP-IP, protokol HTTP/HTTPS/DNS, keamanan digital, serta pengalamatan CIDR."),
     ]
     for col, (icon, title, desc) in zip([c1, c2, c3, c4], cards):
         with col:
@@ -243,26 +246,28 @@ if menu == "🏠 Beranda & Peta Konsep":
             )
 
 # -----------------------------------------------------------------------------
-# MENU 2: MATERI PELAJARAN
+# MENU 2: MATERI PELAJARAN LENGKAP (5 TAB)
 # -----------------------------------------------------------------------------
-elif menu == "📖 Materi Pelajaran":
+elif menu == "📖 Materi Pelajaran Lengkap":
     st.markdown(
         """
         <div class="hero-box" style="padding:1.4rem 1.8rem;">
-            <h1 style="font-size:1.6rem;">📖 Materi Pelajaran Informatika XI</h1>
-            <p>Pilih tab materi di bawah ini untuk mempelajari konsep dasar <b>Perangkat Komputer</b>, <b>Jaringan Komputer</b>, dan <b>Internet</b>.</p>
+            <h1 style="font-size:1.6rem;">📖 Materi Pelajaran Informatika XI (Lengkap)</h1>
+            <p>Pelajari setiap bagian secara berurutan mulai dari <b>Perangkat Komputer</b>, <b>Jenis Jaringan</b>, <b>Topologi</b>, <b>Internet</b>, hingga <b>Model OSI & TCP/IP</b>.</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    tab_m1, tab_m2, tab_m3 = st.tabs([
+    tab_m1, tab_m2, tab_m3, tab_m4, tab_m5 = st.tabs([
         "💻 1. Perangkat Komputer",
-        "🔗 2. Jaringan Komputer",
-        "🌍 3. Internet",
+        "🔗 2. Jenis Jaringan & Media",
+        "🕸️ 3. Topologi Jaringan",
+        "🌍 4. Internet & Keamanan",
+        "📚 5. Model OSI & TCP/IP",
     ])
 
-    # --- MATERI 1: PERANGKAT KOMPUTER ---
+    # --- TAB 1: PERANGKAT KOMPUTER ---
     with tab_m1:
         st.markdown("### Sistem Komputer: 3 Pilar Utama")
         st.markdown(
@@ -270,9 +275,9 @@ elif menu == "📖 Materi Pelajaran":
             <div class="cyber-card">
                 <p>Sebuah sistem komputer hanya dapat bekerja secara optimal apabila tiga komponen utamanya saling berinteraksi:</p>
                 <ol style="line-height: 1.8;">
-                    <li><b>Hardware (Perangkat Keras):</b> Komponen fisik komputer yang dapat dilihat dan disentuh.</li>
-                    <li><b>Software (Perangkat Lunak):</b> Sekumpulan instruksi atau program yang mengendalikan hardware.</li>
-                    <li><b>Brainware (Pengguna):</b> Manusia yang mengoperasikan, merancang, atau mengelola sistem komputer (contoh: user, programmer, teknisi jaringan).</li>
+                    <li><b>Hardware (Perangkat Keras):</b> Komponen fisik komputer yang dapat dilihat, disentuh, dan dirangkai secara elektronik.</li>
+                    <li><b>Software (Perangkat Lunak):</b> Sekumpulan instruksi atau program digital yang mengatur kerja hardware.</li>
+                    <li><b>Brainware (Pengguna):</b> Manusia yang mengoperasikan, merancang, memelihara, atau mengelola sistem komputer (contoh: <i>user, programmer, administrator jaringan, teknisi IT</i>).</li>
                 </ol>
             </div>
             """,
@@ -285,13 +290,13 @@ elif menu == "📖 Materi Pelajaran":
             st.markdown(
                 """
                 <div class="cyber-card">
-                    <h4>📥 Input Device (Masukan)</h4>
-                    <p>Alat untuk memasukkan data atau perintah ke dalam komputer.<br>
-                    <b>Contoh:</b> Keyboard, Mouse, Scanner, Microphone, Webcam.</p>
+                    <h4>📥 Input Device (Perangkat Masukan)</h4>
+                    <p>Alat untuk memasukkan data, teks, suara, gambar, atau perintah ke dalam komputer.<br>
+                    <b>Contoh:</b> Keyboard, Mouse, Touchpad, Scanner, Barcode Reader, Microphone, Webcam.</p>
                     <hr style="border-color:#e2e8f0;">
-                    <h4>⚙️ Process Device (Pemrosesan)</h4>
-                    <p>Pusat pengolahan data dan perhitungan logika.<br>
-                    <b>Contoh:</b> CPU (Processor), Motherboard, GPU (VGA Card), RAM (memori sementara saat program berjalan).</p>
+                    <h4>⚙️ Process Device (Perangkat Pemrosesan)</h4>
+                    <p>Pusat pengolahan data, instruksi, dan perhitungan logika.<br>
+                    <b>Contoh:</b> CPU (Processor), Motherboard, GPU (VGA Card), RAM (memori kerja sementara/<i>volatile</i>), Power Supply (PSU).</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -300,90 +305,179 @@ elif menu == "📖 Materi Pelajaran":
             st.markdown(
                 """
                 <div class="cyber-card">
-                    <h4>📤 Output Device (Keluaran)</h4>
-                    <p>Alat untuk menampilkan hasil pengolahan data kepada pengguna.<br>
-                    <b>Contoh:</b> Monitor, Printer, Speaker, Proyektor.</p>
+                    <h4>📤 Output Device (Perangkat Keluaran)</h4>
+                    <p>Alat untuk menampilkan atau mengeluarkan hasil pengolahan data kepada pengguna.<br>
+                    <b>Contoh:</b> Monitor, Printer, Speaker, Headset, Proyektor, Plotter.</p>
                     <hr style="border-color:#e2e8f0;">
-                    <h4>💾 Storage Device (Penyimpanan)</h4>
-                    <p>Media penyimpanan data secara permanen (non-volatile).<br>
-                    <b>Contoh:</b> SSD (cepat), HDD (kapasitas besar), Flashdisk, Memory Card.</p>
+                    <h4>💾 Storage Device (Perangkat Penyimpanan)</h4>
+                    <p>Media penyimpanan data secara permanen (<i>non-volatile</i>).<br>
+                    <b>Contoh:</b> SSD NVMe/SATA (sangat cepat), HDD (kapasitas besar), Flashdisk, Memory Card, Optical Disc.</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-        with st.expander("🧩 Jenis-Jenis Software (Perangkat Lunak)"):
+        with st.expander("🧩 Jenis-Jenis Software (Perangkat Lunak) & Contohnya"):
             st.markdown(
                 """
-                * **Sistem Operasi (OS):** Mengelola seluruh sumber daya komputer (contoh: Windows, Linux, macOS, Android).
-                * **Perangkat Lunak Aplikasi:** Program untuk membantu pekerjaan spesifik pengguna (contoh: MS Office, Google Chrome, VS Code, Cisco Packet Tracer).
-                * **Bahasa Pemrograman / Utilitas:** Alat untuk membuat program atau memelihara sistem (contoh: Python, PHP, Antivirus).
+                * **Sistem Operasi (OS):** Mengelola seluruh sumber daya hardware dan menyediakan antarmuka bagi pengguna (contoh: Windows 11, Linux Ubuntu, macOS, Android, iOS).
+                * **Perangkat Lunak Aplikasi:** Program untuk membantu pekerjaan spesifik pengguna (contoh: Microsoft Office, Google Chrome, VS Code, Adobe Photoshop, Cisco Packet Tracer).
+                * **Bahasa Pemrograman & Compiler:** Alat untuk menulis dan menerjemahkan program (contoh: Python, PHP, JavaScript, C++).
+                * **Perangkat Lunak Utilitas:** Program untuk pemeliharaan, keamanan, dan optimasi sistem (contoh: Antivirus, Disk Cleanup, Backup Tool, Driver).
                 """
             )
 
-    # --- MATERI 2: JARINGAN KOMPUTER ---
+    # --- TAB 2: JENIS JARINGAN & MEDIA ---
     with tab_m2:
         st.markdown("### Pengertian & Manfaat Jaringan Komputer")
         st.markdown(
             """
             <div class="cyber-card">
-                <p><b>Jaringan Komputer</b> adalah sekumpulan dua atau lebih perangkat komputer yang saling terhubung melalui media transmisi (kabel maupun nirkabel/WiFi) untuk <b>berbagi data, informasi, dan sumber daya</b> (seperti printer atau koneksi internet).</p>
+                <p><b>Jaringan Komputer</b> adalah sekumpulan dua atau lebih perangkat komputer yang saling terhubung melalui media transmisi (kabel maupun nirkabel/WiFi) untuk <b>berbagi data, informasi, dan sumber daya</b> (seperti printer, file server, atau koneksi internet).</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        st.markdown("### Klasifikasi Jaringan Berdasarkan Cakupan Wilayah")
+        st.markdown("### 1. Jenis Jaringan Berdasarkan Cakupan Wilayah")
         st.table(
             {
-                "Jenis Jaringan": ["PAN (Personal Area Network)", "LAN (Local Area Network)", "MAN (Metropolitan Area Network)", "WAN (Wide Area Network)"],
-                "Jangkauan": ["Sangat dekat (~1–10 meter)", "Satu gedung / lab / sekolah", "Satu kota / antar kampus", "Antar negara / benua"],
-                "Contoh Nyata": ["Bluetooth HP ke headset/laptop", "Jaringan lab komputer sekolah", "Koneksi antar kantor cabang dalam 1 kota", "Jaringan internet global"],
+                "Jenis Jaringan": [
+                    "PAN (Personal Area Network)",
+                    "LAN (Local Area Network)",
+                    "CAN (Campus Area Network)",
+                    "MAN (Metropolitan Area Network)",
+                    "WAN (Wide Area Network)",
+                ],
+                "Jangkauan": [
+                    "~1–10 meter (pribadi)",
+                    "Satu ruangan / gedung / sekolah",
+                    "Beberapa gedung dalam 1 kawasan/kampus",
+                    "Satu kota / wilayah metropolitan",
+                    "Antar kota, negara, hingga benua",
+                ],
+                "Contoh Nyata": [
+                    "Bluetooth HP ke headset/laptop, tethering USB",
+                    "Jaringan laboratorium komputer & kantor",
+                    "Koneksi antar gedung fakultas/sekolah",
+                    "Koneksi antar kantor cabang bank dalam 1 kota",
+                    "Jaringan internet global & backbone ISP",
+                ],
             }
         )
 
-        st.markdown("### Perangkat Utama dalam Jaringan Komputer")
-        p1, p2, p3 = st.columns(3)
-        with p1:
+        st.markdown("### 2. Jenis Jaringan Berdasarkan Media Transmisi & Arsitektur")
+        j1, j2 = st.columns(2)
+        with j1:
             st.markdown(
                 """
                 <div class="cyber-card">
-                    <h4>🔀 Switch</h4>
-                    <p style="font-size:0.9rem;">Menghubungkan banyak komputer dalam satu jaringan LAN menggunakan alamat fisik (<b>MAC Address</b>) pada Layer 2.</p>
+                    <h4>🔌 Berdasarkan Media Transmisi</h4>
+                    <ul>
+                        <li><b>Wired Network (Kabel):</b> Menggunakan kabel UTP/STP (RJ-45), Coaxial, atau Fiber Optik. Lebih stabil, cepat, dan minim gangguan sinyal.</li>
+                        <li><b>Wireless Network (WLAN/Nirkabel):</b> Menggunakan gelombang radio (WiFi, Bluetooth, 4G/5G, Satelit). Fleksibel dan mudah untuk perangkat bergerak.</li>
+                    </ul>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-        with p2:
+        with j2:
             st.markdown(
                 """
                 <div class="cyber-card">
-                    <h4>🛜 Router</h4>
-                    <p style="font-size:0.9rem;">Menghubungkan dua atau lebih jaringan berbeda dan menentukan jalur paket berdasarkan <b>IP Address</b> (Layer 3).</p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        with p3:
-            st.markdown(
-                """
-                <div class="cyber-card">
-                    <h4>📡 Access Point</h4>
-                    <p style="font-size:0.9rem;">Memancarkan sinyal <b>WiFi</b> agar perangkat nirkabel (HP, laptop) dapat terhubung ke jaringan lokal.</p>
+                    <h4>🏗️ Berdasarkan Peran & Akses</h4>
+                    <ul>
+                        <li><b>Client-Server:</b> Ada komputer khusus (<i>server</i>) yang melayani permintaan data dari komputer pengguna (<i>client</i>).</li>
+                        <li><b>Peer-to-Peer (P2P):</b> Semua komputer memiliki kedudukan setara, bisa saling mengirim dan menerima file tanpa server pusat.</li>
+                        <li><b>VPN (Virtual Private Network):</b> Jaringan privat terenkripsi yang berjalan di atas jaringan publik (internet) agar akses lebih aman.</li>
+                    </ul>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-        st.info("💡 **Tips:** Untuk melihat bentuk animasi topologi jaringan (*Star, Bus, Ring, Mesh*), silakan buka menu **🎬 Simulasi & Animasi** di sidebar kiri.")
+        st.markdown("### 3. Perangkat Keras Utama dalam Jaringan")
+        p1, p2, p3, p4 = st.columns(4)
+        devs = [
+            ("🔌", "NIC / LAN Card", "Kartu jaringan (kabel/WiFi) yang memiliki alamat fisik unik (<b>MAC Address</b>) pada setiap perangkat."),
+            ("🔀", "Switch", "Menghubungkan banyak perangkat dalam satu LAN dan meneruskan data berdasarkan <b>MAC Address</b> (Layer 2)."),
+            ("🛜", "Router", "Menghubungkan dua atau lebih jaringan berbeda dan memilih jalur terbaik berdasarkan <b>IP Address</b> (Layer 3)."),
+            ("📡", "Access Point & Modem", "<b>AP</b> memancarkan sinyal WiFi; <b>Modem</b> mengubah sinyal ISP (fiber/telepon) menjadi data digital jaringan."),
+        ]
+        for col, (icon, name, desc) in zip([p1, p2, p3, p4], devs):
+            with col:
+                st.markdown(
+                    f"""
+                    <div class="cyber-card" style="text-align:center;">
+                        <div style="font-size:1.8rem;">{icon}</div>
+                        <h4 style="margin:6px 0;">{name}</h4>
+                        <p style="font-size:0.84rem; margin:0;">{desc}</p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
-    # --- MATERI 3: INTERNET ---
+    # --- TAB 3: TOPOLOGI JARINGAN LENGKAP ---
     with tab_m3:
+        st.markdown("### Mengenal Topologi Jaringan Komputer")
+        st.markdown(
+            """
+            <div class="cyber-card">
+                <p><b>Topologi Jaringan</b> adalah pola atau tata letak fisik maupun logis bagaimana perangkat-perangkat (<i>node</i>) saling dihubungkan dalam sebuah jaringan komputer. Pemilihan topologi mempengaruhi <b>biaya, kecepatan, kemudahan perawatan, dan ketahanan jaringan</b>.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("### Tabel Perbandingan 6 Topologi Jaringan")
+        st.table(
+            {
+                "Topologi": ["Star (Bintang)", "Bus (Garis Lurus)", "Ring (Cincin)", "Mesh (Penuh)", "Tree (Pohon)", "Hybrid (Gabungan)"],
+                "Ciri Utama": [
+                    "Semua PC terhubung ke 1 perangkat pusat (Switch/Hub)",
+                    "Semua PC menempel pada 1 kabel utama (backbone) berujung terminator",
+                    "PC terhubung melingkar membentuk cincin, data mengalir searah",
+                    "Setiap perangkat saling terhubung langsung satu sama lain",
+                    "Gabungan Star bertingkat yang terhubung ke backbone (hirarki)",
+                    "Kombinasi 2 atau lebih topologi berbeda dalam 1 jaringan besar",
+                ],
+                "Kelebihan Utama": [
+                    "Mudah dirawat & ditambah; 1 kabel putus tidak mematikan jaringan",
+                    "Hemat kabel & biaya awal paling murah",
+                    "Minim tabrakan data (collision) karena aliran searah",
+                    "Keandalan sangat tinggi (banyak jalur cadangan/redundansi)",
+                    "Mudah dikelola per lantai/divisi pada gedung besar",
+                    "Sangat fleksibel menyesuaikan kebutuhan setiap ruangan",
+                ],
+                "Kekurangan Utama": [
+                    "Jika Switch pusat rusak, seluruh jaringan lumpuh",
+                    "Jika kabel backbone putus, seluruh jaringan mati",
+                    "Jika 1 titik/kabel putus, cincin terganggu (tanpa dual-ring)",
+                    "Biaya sangat mahal & konfigurasi kabel sangat rumit",
+                    "Jika node/backbone tingkat atas putus, cabang di bawahnya terputus",
+                    "Perancangan, biaya, dan pemeliharaan lebih kompleks",
+                ],
+                "Contoh Penggunaan": [
+                    "Lab komputer sekolah, kantor modern, WiFi rumah",
+                    "Jaringan komputer generasi lama / skala sangat kecil",
+                    "Backbone fiber optik antar gedung (FDDI/SONET)",
+                    "Backbone ISP, perbankan kritis, militer",
+                    "Jaringan sekolah/kampus bertingkat banyak lantai",
+                    "Perusahaan besar & jaringan multi-cabang",
+                ],
+            }
+        )
+
+        st.info("💡 **Tips:** Buka menu **🎬 Simulasi & Animasi** di sebelah kiri untuk melihat **diagram animasi bergerak** dari topologi *Star, Bus, Ring,* dan *Mesh* secara interaktif.")
+
+    # --- TAB 4: INTERNET & KEAMANAN ---
+    with tab_m4:
         st.markdown("### Apa Itu Internet?")
         st.markdown(
             """
             <div class="cyber-card">
-                <p><b>Internet</b> (<i>Interconnected Network</i>) adalah jaringan komputer berskala global yang menghubungkan jutaan perangkat di seluruh dunia menggunakan standar protokol komunikasi bersama, yaitu <b>TCP/IP</b>.</p>
+                <p><b>Internet</b> (<i>Interconnected Network</i>) adalah jaringan komputer berskala global yang menghubungkan miliaran perangkat di seluruh dunia menggunakan standar protokol komunikasi bersama, yaitu <b>TCP/IP</b>.</p>
+                <p style="margin-bottom:0;">Ketika kamu membuka sebuah website, permintaan dari browser dikirim melalui <b>Router → ISP (penyedia internet) → DNS Server → Server Website</b>, lalu halaman dikirim kembali ke layarmu dalam hitungan milidetik.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -396,8 +490,9 @@ elif menu == "📖 Materi Pelajaran":
                 """
                 <div class="cyber-card">
                     <ul style="line-height: 1.9;">
-                        <li><b>TCP/IP:</b> Aturan utama untuk memecah data menjadi paket, memberi alamat, dan mengirimkannya hingga sampai tujuan secara utuh.</li>
-                        <li><b>HTTP / HTTPS:</b> Protokol untuk membuka halaman website di browser. <b>HTTPS</b> dilengkapi enkripsi sehingga jauh lebih aman.</li>
+                        <li><b>TCP/IP:</b> Protokol utama untuk memecah data menjadi paket, memberi alamat, dan mengirimkannya hingga sampai tujuan secara utuh.</li>
+                        <li><b>HTTP / HTTPS:</b> Protokol untuk membuka halaman website di browser. <b>HTTPS</b> dilengkapi enkripsi SSL/TLS sehingga jauh lebih aman.</li>
+                        <li><b>DNS (Domain Name System):</b> Buku telepon internet yang menerjemahkan nama domain (mis. <code>google.com</code>) menjadi alamat IP.</li>
                     </ul>
                 </div>
                 """,
@@ -408,23 +503,79 @@ elif menu == "📖 Materi Pelajaran":
                 """
                 <div class="cyber-card">
                     <ul style="line-height: 1.9;">
-                        <li><b>DNS (Domain Name System):</b> Seperti buku telepon internet yang menerjemahkan nama domain (mis. <code>google.com</code>) menjadi alamat IP.</li>
-                        <li><b>FTP / SMTP:</b> FTP untuk transfer file; SMTP/IMAP untuk layanan pengiriman dan penerimaan email.</li>
+                        <li><b>DHCP:</b> Memberikan alamat IP, Subnet Mask, dan Gateway secara otomatis kepada perangkat yang baru terhubung ke jaringan.</li>
+                        <li><b>FTP / SFTP:</b> Protokol untuk mengunggah dan mengunduh (transfer) file antar komputer/server.</li>
+                        <li><b>SMTP / IMAP / POP3:</b> Protokol untuk mengirim dan menerima surat elektronik (email).</li>
                     </ul>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-        with st.expander("🛡️ Keamanan & Etika Dasar Menggunakan Internet"):
+        with st.expander("🛡️ Keamanan Siber & Etika Digital (Wajib Diketahui)"):
             st.markdown(
                 """
-                1. **Gunakan Password Kuat & 2FA:** Kombinasikan huruf besar, kecil, angka, dan simbol; aktifkan verifikasi dua langkah.
-                2. **Waspadai Phishing:** Jangan mengklik tautan mencurigakan yang meminta data login atau OTP.
-                3. **Pastikan Website HTTPS:** Periksa ikon gembok di bilah alamat browser sebelum mengisi data penting.
-                4. **Jaga Jejak Digital:** Pikirkan kembali sebelum mengunggah informasi pribadi atau berkomentar di ruang publik.
+                1. **Gunakan Password Kuat & 2FA:** Kombinasikan huruf besar, kecil, angka, dan simbol; aktifkan verifikasi dua langkah pada akun penting.
+                2. **Waspadai Phishing & Malware:** Jangan mengklik tautan mencurigakan yang meminta data login, PIN, atau kode OTP.
+                3. **Cek Ikon Gembok (HTTPS):** Pastikan alamat situs diawali `https://` sebelum memasukkan data pribadi atau transaksi.
+                4. **Gunakan Jaringan WiFi Publik dengan Hati-hati:** Hindari login perbankan di WiFi publik tanpa proteksi/VPN.
+                5. **Jaga Jejak Digital:** Pikirkan dampak sebelum membagikan informasi pribadi, foto, atau komentar di ruang publik digital.
                 """
             )
+
+    # --- TAB 5: MODEL OSI & TCP/IP ---
+    with tab_m5:
+        st.markdown("### Perbandingan Model Referensi OSI (7 Layer) & TCP/IP (4 Layer)")
+        st.markdown(
+            """
+            <div class="cyber-card">
+                <p>Agar perangkat dari merek dan sistem operasi yang berbeda dapat saling berkomunikasi di jaringan, digunakan standar lapisan (<i>layer</i>). <b>Model OSI</b> digunakan sebagai panduan teori & pemecahan masalah, sedangkan <b>TCP/IP</b> adalah standar praktis yang digunakan internet saat ini.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.table(
+            {
+                "No": ["7", "6", "5", "4", "3", "2", "1"],
+                "Model OSI (7 Layer)": [
+                    "Application",
+                    "Presentation",
+                    "Session",
+                    "Transport",
+                    "Network",
+                    "Data Link",
+                    "Physical",
+                ],
+                "Padanan TCP/IP": [
+                    "Application",
+                    "Application",
+                    "Application",
+                    "Transport",
+                    "Internet",
+                    "Network Access",
+                    "Network Access",
+                ],
+                "Fungsi Utama": [
+                    "Antarmuka langsung dengan aplikasi pengguna (Browser, Email)",
+                    "Enkripsi, dekripsi, kompresi, dan format data (JPEG, MP4, SSL)",
+                    "Mengatur pembukaan, pemeliharaan, dan penutupan sesi komunikasi",
+                    "Pemecahan data (segment), reliabilitas & port (TCP/UDP)",
+                    "Pengalamatan logis (IP Address) dan penentuan jalur (Routing)",
+                    "Pengalamatan fisik (MAC Address), frame, dan deteksi error di LAN",
+                    "Transmisi bit mentah (0 dan 1) lewat kabel, cahaya, atau gelombang radio",
+                ],
+                "Contoh / Perangkat": [
+                    "HTTP, HTTPS, DNS, FTP",
+                    "TLS/SSL, JSON, MPEG",
+                    "NetBIOS, RPC",
+                    "TCP (akurat), UDP (cepat)",
+                    "IPv4, IPv6, Router",
+                    "Switch, Ethernet, WiFi",
+                    "Kabel UTP, Fiber Optik, Hub",
+                ],
+            }
+        )
 
 # -----------------------------------------------------------------------------
 # MENU 3: SIMULASI & ANIMASI INTERAKTIF
@@ -434,7 +585,7 @@ elif menu == "🎬 Simulasi & Animasi":
         """
         <div class="hero-box" style="padding:1.4rem 1.8rem;">
             <h1 style="font-size:1.6rem;">🎬 Simulasi & Animasi Jaringan</h1>
-            <p>Amati pergerakan paket data secara langsung dan eksplorasi bentuk topologi jaringan komputer.</p>
+            <p>Amati pergerakan paket data secara langsung dan eksplorasi bentuk animasi topologi jaringan komputer.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -710,7 +861,7 @@ elif menu == "🎬 Simulasi & Animasi":
 
     with tab2:
         topo_choice = st.selectbox(
-            "Pilih Topologi Jaringan untuk Melihat Diagram & Penjelasan:",
+            "Pilih Topologi Jaringan untuk Melihat Diagram Animasi & Penjelasan:",
             ["Star (Bintang)", "Bus (Garis Lurus)", "Ring (Cincin)", "Mesh (Penuh)"],
         )
 
