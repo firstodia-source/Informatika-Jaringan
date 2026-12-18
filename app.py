@@ -179,8 +179,8 @@ if menu == "🏠 Beranda & Peta Konsep":
             <h1>Komputer dan Jaringan Internet</h1>
             <p>Selamat datang di media pembelajaran interaktif <b>Informatika Kelas XI</b>.
             Di sini kamu dapat mempelajari materi lengkap mulai dari perangkat komputer, jenis-jenis jaringan,
-            seluruh topologi jaringan, internet & protokol, hingga simulasi animasi pengiriman paket data,
-            kalkulator IP/Subnetting, dan kuis evaluasi.</p>
+            seluruh topologi jaringan, internet & protokol, hingga simulasi animasi perangkat komputer,
+            pengiriman paket data, kalkulator IP/Subnetting, dan kuis evaluasi.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -195,7 +195,7 @@ if menu == "🏠 Beranda & Peta Konsep":
             <div class="cyber-card">
                 <p>Setelah mempelajari dan mencoba simulasi pada aplikasi ini, peserta didik diharapkan mampu:</p>
                 <ol style="line-height: 1.8;">
-                    <li><b>Mengidentifikasi</b> komponen perangkat komputer (<i>hardware, software, brainware</i>) serta fungsinya dalam sistem komputer.</li>
+                    <li><b>Mengidentifikasi</b> komponen perangkat komputer (<i>hardware, software, brainware</i>) serta alur kerja antar perangkat.</li>
                     <li><b>Mengklasifikasikan</b> jenis-jenis jaringan komputer (PAN, LAN, CAN, MAN, WAN, VPN) serta perangkat & media transmisinya.</li>
                     <li><b>Membandingkan</b> karakteristik, kelebihan, kekurangan, dan studi kasus seluruh topologi jaringan (<b>Star, Bus, Ring, Mesh, Tree, Hybrid</b>).</li>
                     <li><b>Memahami</b> cara kerja internet, model OSI & TCP/IP, protokol dasar, serta etika keamanan digital.</li>
@@ -214,7 +214,7 @@ if menu == "🏠 Beranda & Peta Konsep":
                 <span class="step-badge">LANGKAH 1</span> <b>Baca Materi Lengkap</b><br>
                 <small>Pelajari 5 tab materi inti di menu <i>Materi Pelajaran Lengkap</i>.</small><br><br>
                 <span class="step-badge">LANGKAH 2</span> <b>Simulasi & Animasi</b><br>
-                <small>Amati pergerakan paket data & diagram animasi 4 topologi utama.</small><br><br>
+                <small>Coba animasi perangkat komputer, alur paket data & diagram animasi topologi.</small><br><br>
                 <span class="step-badge">LANGKAH 3</span> <b>Praktik IP & Subnetting</b><br>
                 <small>Gunakan kalkulator interaktif untuk membedah alamat IPv4 & CIDR.</small><br><br>
                 <span class="step-badge">LANGKAH 4</span> <b>Evaluasi Kuis</b><br>
@@ -267,7 +267,6 @@ elif menu == "📖 Materi Pelajaran Lengkap":
         "📚 5. Model OSI & TCP/IP",
     ])
 
-    # --- TAB 1: PERANGKAT KOMPUTER ---
     with tab_m1:
         st.markdown("### Sistem Komputer: 3 Pilar Utama")
         st.markdown(
@@ -327,7 +326,8 @@ elif menu == "📖 Materi Pelajaran Lengkap":
                 """
             )
 
-    # --- TAB 2: JENIS JARINGAN & MEDIA ---
+        st.info("💡 **Tips:** Buka menu **🎬 Simulasi & Animasi → 🖥️ Animasi Perangkat Komputer** untuk melihat alur kerja bergerak dari Input → CPU/RAM → Storage → Output!")
+
     with tab_m2:
         st.markdown("### Pengertian & Manfaat Jaringan Komputer")
         st.markdown(
@@ -417,7 +417,6 @@ elif menu == "📖 Materi Pelajaran Lengkap":
                     unsafe_allow_html=True,
                 )
 
-    # --- TAB 3: TOPOLOGI JARINGAN LENGKAP ---
     with tab_m3:
         st.markdown("### Mengenal Topologi Jaringan Komputer")
         st.markdown(
@@ -470,7 +469,6 @@ elif menu == "📖 Materi Pelajaran Lengkap":
 
         st.info("💡 **Tips:** Buka menu **🎬 Simulasi & Animasi** di sebelah kiri untuk melihat **diagram animasi bergerak** dari topologi *Star, Bus, Ring,* dan *Mesh* secara interaktif.")
 
-    # --- TAB 4: INTERNET & KEAMANAN ---
     with tab_m4:
         st.markdown("### Apa Itu Internet?")
         st.markdown(
@@ -523,7 +521,6 @@ elif menu == "📖 Materi Pelajaran Lengkap":
                 """
             )
 
-    # --- TAB 5: MODEL OSI & TCP/IP ---
     with tab_m5:
         st.markdown("### Perbandingan Model Referensi OSI (7 Layer) & TCP/IP (4 Layer)")
         st.markdown(
@@ -584,15 +581,272 @@ elif menu == "🎬 Simulasi & Animasi":
     st.markdown(
         """
         <div class="hero-box" style="padding:1.4rem 1.8rem;">
-            <h1 style="font-size:1.6rem;">🎬 Simulasi & Animasi Jaringan</h1>
-            <p>Amati pergerakan paket data secara langsung dan eksplorasi bentuk animasi topologi jaringan komputer.</p>
+            <h1 style="font-size:1.6rem;">🎬 Simulasi & Animasi Interaktif</h1>
+            <p>Eksplorasi cara kerja <b>perangkat komputer</b>, pergerakan <b>paket data jaringan</b>, dan diagram animasi <b>topologi jaringan</b>.</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    tab1, tab2 = st.tabs(["📦 Animasi Pengiriman Paket Data", "🕸️ Visualisasi Topologi Jaringan"])
+    tab0, tab1, tab2 = st.tabs([
+        "🖥️ Animasi Perangkat Komputer",
+        "📦 Animasi Pengiriman Paket Data",
+        "🕸️ Visualisasi Topologi Jaringan",
+    ])
 
+    # --- TAB 0: ANIMASI PERANGKAT KOMPUTER ---
+    with tab0:
+        st.markdown("Klik tombol **▶ Jalankan Alur Kerja** untuk melihat bagaimana data mengalir dari **Input** hingga tampil di **Output**, atau klik langsung salah satu perangkat untuk melihat fungsinya.")
+
+        hardware_html = """
+        <!DOCTYPE html>
+        <html>
+        <head>
+        <style>
+            * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+            body { margin: 0; padding: 8px; background: transparent; }
+            .stage {
+                background: linear-gradient(135deg, #0b192c 0%, #0f2942 100%);
+                border-radius: 14px;
+                padding: 20px;
+                color: white;
+                box-shadow: 0 8px 20px rgba(11, 25, 44, 0.25);
+                border: 1px solid #1e3a5f;
+            }
+            .controls {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+            .btn {
+                background: linear-gradient(90deg, #0284c7, #38bdf8);
+                color: #0b192c;
+                border: none;
+                padding: 9px 18px;
+                border-radius: 8px;
+                font-weight: 800;
+                font-size: 13px;
+                cursor: pointer;
+                transition: transform 0.15s;
+            }
+            .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(56, 189, 248, 0.5); }
+            .btn-reset {
+                background: rgba(255,255,255,0.12);
+                color: #e2e8f0;
+                border: 1px solid rgba(255,255,255,0.25);
+                padding: 9px 14px;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 13px;
+            }
+            .flow-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                margin: 12px 0 18px 0;
+                flex-wrap: nowrap;
+            }
+            .hw-node {
+                flex: 1;
+                background: #132a46;
+                border: 2px solid #1e4976;
+                border-radius: 12px;
+                padding: 14px 8px;
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+            .hw-node:hover {
+                border-color: #38bdf8;
+                transform: translateY(-3px);
+            }
+            .hw-node.active {
+                border-color: #22c55e;
+                background: rgba(34, 197, 94, 0.18);
+                box-shadow: 0 0 20px rgba(34, 197, 94, 0.55);
+                transform: scale(1.06);
+            }
+            .hw-node .icon {
+                font-size: 32px;
+                display: inline-block;
+                transition: transform 0.3s;
+            }
+            .hw-node.active .icon {
+                animation: bounce 0.6s ease infinite alternate;
+            }
+            @keyframes bounce {
+                from { transform: translateY(0); }
+                to { transform: translateY(-5px); }
+            }
+            .hw-node .title { font-weight: 800; font-size: 13px; margin-top: 6px; color: #f8fafc; }
+            .hw-node .role { font-size: 11px; color: #7dd3fc; margin-top: 2px; }
+            .arrow {
+                color: #334155;
+                font-size: 22px;
+                font-weight: bold;
+                transition: all 0.3s;
+                user-select: none;
+            }
+            .arrow.active {
+                color: #38bdf8;
+                text-shadow: 0 0 10px #38bdf8;
+                transform: scale(1.25);
+            }
+            .detail-panel {
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(56, 189, 248, 0.3);
+                border-left: 4px solid #38bdf8;
+                border-radius: 10px;
+                padding: 14px 16px;
+                min-height: 82px;
+            }
+            .detail-panel h4 { margin: 0 0 6px 0; color: #38bdf8; font-size: 15px; }
+            .detail-panel p { margin: 0; font-size: 13px; color: #e2e8f0; line-height: 1.5; }
+            .badge {
+                display: inline-block;
+                background: #0284c7;
+                color: white;
+                font-size: 10px;
+                font-weight: 700;
+                padding: 2px 8px;
+                border-radius: 12px;
+                margin-left: 6px;
+            }
+        </style>
+        </head>
+        <body>
+        <div class="stage">
+            <div class="controls">
+                <div>
+                    <strong style="font-size:16px; color:#38bdf8;">Alur Kerja Perangkat Komputer (IPOS Cycle)</strong>
+                    <div style="font-size:12px; color:#bae6fd;">Input → Process (CPU & RAM) → Storage → Output</div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn" onclick="playCycle()">▶ Jalankan Alur Kerja</button>
+                    <button class="btn-reset" onclick="resetCycle()">↺ Reset</button>
+                </div>
+            </div>
+
+            <div class="flow-row">
+                <div class="hw-node" id="hw0" onclick="selectHW(0)">
+                    <div class="icon">⌨️</div>
+                    <div class="title">Keyboard & Mouse</div>
+                    <div class="role">INPUT DEVICE</div>
+                </div>
+                <div class="arrow" id="arr0">➜</div>
+                <div class="hw-node" id="hw1" onclick="selectHW(1)">
+                    <div class="icon">🧠</div>
+                    <div class="title">CPU (Processor)</div>
+                    <div class="role">PROCESS DEVICE</div>
+                </div>
+                <div class="arrow" id="arr1">➜</div>
+                <div class="hw-node" id="hw2" onclick="selectHW(2)">
+                    <div class="icon">⚡</div>
+                    <div class="title">RAM</div>
+                    <div class="role">MEMORI SEMENTARA</div>
+                </div>
+                <div class="arrow" id="arr2">➜</div>
+                <div class="hw-node" id="hw3" onclick="selectHW(3)">
+                    <div class="icon">💾</div>
+                    <div class="title">SSD / HDD</div>
+                    <div class="role">STORAGE DEVICE</div>
+                </div>
+                <div class="arrow" id="arr3">➜</div>
+                <div class="hw-node" id="hw4" onclick="selectHW(4)">
+                    <div class="icon">🖥️</div>
+                    <div class="title">Monitor / Printer</div>
+                    <div class="role">OUTPUT DEVICE</div>
+                </div>
+            </div>
+
+            <div class="detail-panel" id="detailPanel">
+                <h4>Pilih Perangkat atau Jalankan Animasi</h4>
+                <p>Klik salah satu kotak perangkat di atas untuk mempelajari fungsinya, atau tekan tombol <b>"▶ Jalankan Alur Kerja"</b> untuk melihat animasi pemrosesan data secara otomatis.</p>
+            </div>
+        </div>
+
+        <script>
+            const info = [
+                {
+                    title: "1. Input Device — Keyboard & Mouse",
+                    badge: "MASUKAN",
+                    desc: "Menangkap aksi pengguna (mengetik huruf, mengklik tombol, menggeser kursor) lalu mengubahnya menjadi sinyal digital (kode biner 0 & 1) untuk dikirim ke CPU."
+                },
+                {
+                    title: "2. Process Device — CPU (Central Processing Unit)",
+                    badge: "OTAK KOMPUTER",
+                    desc: "Membaca instruksi dan mengolah seluruh perhitungan logika serta aritmatika (ALU). CPU mengatur aliran data antara RAM, Storage, dan perangkat Output."
+                },
+                {
+                    title: "3. Memori Kerja — RAM (Random Access Memory)",
+                    badge: "VOLATILE",
+                    desc: "Menyimpan data dan program yang sedang aktif digunakan agar dapat diakses CPU dengan sangat cepat. Data di RAM akan hilang saat komputer dimatikan."
+                },
+                {
+                    title: "4. Storage Device — SSD / HDD",
+                    badge: "NON-VOLATILE",
+                    desc: "Menyimpan sistem operasi, aplikasi, dan file secara permanen. SSD jauh lebih cepat dibanding HDD karena tidak memakai piringan mekanik."
+                },
+                {
+                    title: "5. Output Device — Monitor & Printer",
+                    badge: "KELUARAN",
+                    desc: "Menampilkan hasil pengolahan data agar mudah dipahami manusia—baik dalam bentuk visual di layar monitor, suara di speaker, maupun cetak kertas di printer."
+                }
+            ];
+
+            let timers = [];
+            function clearTimers() {
+                timers.forEach(t => clearTimeout(t));
+                timers = [];
+            }
+
+            function resetCycle() {
+                clearTimers();
+                for (let i = 0; i < 5; i++) {
+                    document.getElementById('hw' + i).classList.remove('active');
+                }
+                for (let i = 0; i < 4; i++) {
+                    document.getElementById('arr' + i).classList.remove('active');
+                }
+                document.getElementById('detailPanel').innerHTML =
+                    '<h4>Pilih Perangkat atau Jalankan Animasi</h4>' +
+                    '<p>Klik salah satu kotak perangkat di atas untuk mempelajari fungsinya, atau tekan tombol <b>"▶ Jalankan Alur Kerja"</b> untuk melihat animasi pemrosesan data secara otomatis.</p>';
+            }
+
+            function selectHW(idx) {
+                clearTimers();
+                for (let i = 0; i < 5; i++) {
+                    document.getElementById('hw' + i).classList.toggle('active', i === idx);
+                }
+                for (let i = 0; i < 4; i++) {
+                    document.getElementById('arr' + i).classList.toggle('active', i < idx);
+                }
+                const d = info[idx];
+                document.getElementById('detailPanel').innerHTML =
+                    `<h4>${d.title} <span class="badge">${d.badge}</span></h4><p>${d.desc}</p>`;
+            }
+
+            function playCycle() {
+                resetCycle();
+                for (let i = 0; i < 5; i++) {
+                    timers.push(setTimeout(() => {
+                        selectHW(i);
+                    }, i * 1900));
+                }
+            }
+        </script>
+        </body>
+        </html>
+        """
+        components.html(hardware_html, height=315, scrolling=False)
+
+    # --- TAB 1: ANIMASI PAKET DATA ---
     with tab1:
         st.markdown("Klik tombol **Kirim Paket** di bawah untuk melihat bagaimana data bergerak dari **Sender** menuju **Router** hingga diterima **Receiver**.")
 
@@ -859,6 +1113,7 @@ elif menu == "🎬 Simulasi & Animasi":
         """
         components.html(packet_html, height=430, scrolling=False)
 
+    # --- TAB 2: VISUALISASI TOPOLOGI ---
     with tab2:
         topo_choice = st.selectbox(
             "Pilih Topologi Jaringan untuk Melihat Diagram Animasi & Penjelasan:",
